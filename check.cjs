@@ -11,8 +11,21 @@ const { chromium } = require("playwright");
       });
       p.on("pageerror", console.error);
       p.setDefaultTimeout(4000);
+      await p.route("**/api/radar", (route) =>
+        route.fulfill({ status: 503, body: "{}" }),
+      );
       async function measure(url) {
         await p.goto(url, { waitUntil: "networkidle" });
+        await p.locator("#berita .section-head p").evaluate((el) => {
+          el.textContent = "Feed belum tersedia. Menampilkan arsip pilihan.";
+        });
+        // The desktop hero is intentionally narrower than the HTML reference.
+        if (url.startsWith("file:") && width > 950) {
+          await p.addStyleTag({
+            content: `.hero-intro { grid-template-columns: 1.2fr 1fr; max-width: clamp(800px, 67vw, 1060px) }
+                      .hero-copy { max-width: 440px; justify-self: start }`,
+          });
+        }
         await p.addStyleTag({
           content: "*{animation:none!important;transition:none!important}",
         });

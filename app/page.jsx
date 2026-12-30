@@ -1,5 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
+import Radar from "./Radar";
+import { useLandingMotion } from "./useLandingMotion";
 
 const materials = {
   basic: {
@@ -128,14 +130,6 @@ const materials = {
           >
             Coba prototipe
           </a>
-          <a
-            className="btn outline"
-            href="https://github.com/Terailab/terai-pocket"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Lihat GitHub
-          </a>
         </div>
       </>
     ),
@@ -148,6 +142,8 @@ export default function Home() {
     [ready, setReady] = useState(false),
     [material, setMaterial] = useState(null);
   const dialog = useRef(null);
+  const main = useRef(null);
+  useLandingMotion(main, tab);
   function showMaterial(key) {
     setMaterial(materials[key]);
     dialog.current.showModal();
@@ -216,7 +212,7 @@ export default function Home() {
           </a>
         </div>
       </header>
-      <main id="main">
+      <main id="main" ref={main}>
         <section className="hero">
           <div className="wrap">
             <div className="eyebrow">Applied AI Research & Development</div>
@@ -422,14 +418,6 @@ export default function Home() {
                   rel="noopener noreferrer"
                 >
                   Coba Terai Pocket
-                </a>
-                <a
-                  className="btn outline"
-                  href="https://github.com/Terailab/terai-pocket"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
                 </a>
               </div>
               <button
@@ -640,41 +628,7 @@ export default function Home() {
         <section id="berita" className="section">
           <div className="wrap">
             <div className="eyebrow">Terai Radar</div>
-            <div className="section-head">
-              <h2>Perkembangan AI.</h2>
-              <p>
-                Kurasi awal pengumuman dan sumber resmi industri AI. Arsip
-                pilihan, bukan feed berita real-time.
-              </p>
-            </div>
-            <div className="newslist">
-              <a
-                className="news"
-                href="https://openai.com/index/introducing-gpt-5-2/"
-                target="_blank"
-                rel="noopener"
-              >
-                <time dateTime="2025-12-11">11 Des 2025</time>
-                <div>
-                  <h3>OpenAI memperkenalkan GPT-5.2</h3>
-                  <div className="source">OpenAI · Pengumuman model</div>
-                </div>
-                <span className="more">Baca sumber resmi</span>
-              </a>
-              <a
-                className="news"
-                href="https://www.anthropic.com/news/claude-opus-4-5"
-                target="_blank"
-                rel="noopener"
-              >
-                <time dateTime="2025-11-24">24 Nov 2025</time>
-                <div>
-                  <h3>Anthropic merilis Claude Opus 4.5</h3>
-                  <div className="source">Anthropic · Pengumuman model</div>
-                </div>
-                <span className="more">Baca sumber resmi</span>
-              </a>
-            </div>
+            <Radar />
           </div>
         </section>
         <section id="layanan" className="section services">
